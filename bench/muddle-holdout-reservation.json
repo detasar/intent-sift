@@ -1,0 +1,112 @@
+{
+  "revision": "29d2600f4623f16badc5b1df4ee8e3f76f6a70a9",
+  "source": "MuddleBench/main_1929",
+  "split": "test",
+  "split_binding": "Published splits.json test array attests quad membership independently; pinned oracle benchmark.split is the literal unsplit.",
+  "selection": "First two complete test-set quadruples by quad ID per predefined domain, skipping any repeated base task",
+  "input_sha256": {
+    "route_1-items_public.jsonl": "4447ab79d5bf4379137a5d8873695b9406c538584d4ac1c204be545a9f8aefe8",
+    "route_1-oracle_private.jsonl": "7e97b0fe9588fe451bc1d7ea72a8220e5d607773990421d8190e3b9fd99a9134",
+    "route_2-items_public.jsonl": "f222065fb492d5f0a2b44e3e50d5f1850723b8fc172e46ffd93ab656d06f0372",
+    "route_2-oracle_private.jsonl": "0f97c0e404b90ddeec21e714e51c5a0d47576d08228e2d7b24b60fdd1700ff82",
+    "splits.json": "2159aee7b1d5e40fd1d8b1860003a31c63765525894c4d1a4b6e68c455a35e05"
+  },
+  "quadruples": [
+    {
+      "route": "route_1",
+      "quad_id": "0d713e83-395c-470d-b381-1dcaa82f1870",
+      "base_task_id": "hammerbench/SO-case2_846",
+      "domain": "OfficeSoftware",
+      "item_ids": {
+        "CC": "4e7c873f-a7ea-4cf3-9169-bfad9cc68060",
+        "AC": "bf0c299d-4367-4722-91a3-99af20e26d38",
+        "CI": "098728f4-a7c7-476e-ac27-2e5f444f9d10",
+        "AI": "ac6c220a-33ac-455f-9630-261dbbba81ae"
+      }
+    },
+    {
+      "route": "route_1",
+      "quad_id": "5586b90f-59f8-4af9-982d-f70e265bcead",
+      "base_task_id": "hammerbench/SO-case1_826",
+      "domain": "OfficeSoftware",
+      "item_ids": {
+        "CC": "34dc02a3-a7e6-4791-912b-9e662328c6ae",
+        "AC": "775258a0-390f-4283-a140-f5b3ab9cb441",
+        "CI": "1cd6453f-2b92-4c8a-930a-2c6cfdb87178",
+        "AI": "2a1eac13-8520-4749-ad27-35446bce1a42"
+      }
+    },
+    {
+      "route": "route_2",
+      "quad_id": "2cdcd021-4e88-4c8c-b3ae-6510b3ed0d7f",
+      "base_task_id": "sgd/train/62_00047",
+      "domain": "Calendar_1",
+      "item_ids": {
+        "CC": "a6a6a4d6-9f63-46f0-a3d9-94f8ef366e64",
+        "AC": "e7da04df-45f3-4d5a-8b21-21fa757bda09",
+        "CI": "9fc5cb7c-5380-43a2-bc09-d7cad4942499",
+        "AI": "a4e0db1f-74b4-45d9-a528-43685473d030"
+      }
+    },
+    {
+      "route": "route_2",
+      "quad_id": "33011369-c71b-4567-9313-89262a091efe",
+      "base_task_id": "sgd/train/39_00049",
+      "domain": "Calendar_1",
+      "item_ids": {
+        "CC": "8676e0b5-6922-462f-8884-3f3b8eb8b88f",
+        "AC": "823c8335-4c97-41a6-9a99-d6d4ebbca392",
+        "CI": "cef8f0b0-78ae-4c51-a724-a41dcf148fcb",
+        "AI": "ac683c15-d1ba-477c-b96d-a9f487640315"
+      }
+    },
+    {
+      "route": "route_2",
+      "quad_id": "00b5100d-15ce-40d8-b380-2dcad8379518",
+      "base_task_id": "sgd/train/60_00127",
+      "domain": "Events_1",
+      "item_ids": {
+        "CC": "8143cf20-5161-4392-9847-95b8dfaa3fbf",
+        "AC": "d5473de9-6e6b-4ae3-ad03-007d69d8758d",
+        "CI": "ef6565cb-295e-4b74-bc3c-e5ae1cbeac7a",
+        "AI": "4a7f125a-08ce-47e2-8f6f-5dd3a12d7acf"
+      }
+    },
+    {
+      "route": "route_2",
+      "quad_id": "32225e44-0f36-440b-b2e2-61456ef51e69",
+      "base_task_id": "sgd/train/98_00064",
+      "domain": "Events_1",
+      "item_ids": {
+        "CC": "72649271-11ca-4520-ae21-7c5215d8d0bb",
+        "AC": "ca3da242-3622-40a3-8a6a-29f7270f82d2",
+        "CI": "58984fc2-3968-4dbb-a28f-6cdacfa368e3",
+        "AI": "47d8dec5-c705-4081-8720-23459c96bbbe"
+      }
+    },
+    {
+      "route": "route_1",
+      "quad_id": "002706ef-d22d-4cf8-a082-8ab49f40dd2d",
+      "base_task_id": "mudoco_qr/6c895442-2bad-49a3-03e7-2a4ab459032d",
+      "domain": "reminders",
+      "item_ids": {
+        "CC": "092eab67-24b9-4d8d-8a18-379f1ef47d1c",
+        "AC": "cc23c77f-8fb0-49b6-a887-57fef61ae2c5",
+        "CI": "c517bc95-6a1c-44d6-be29-5a38d0577377",
+        "AI": "afa07eef-c880-4c25-9ed0-a44305d50af4"
+      }
+    },
+    {
+      "route": "route_1",
+      "quad_id": "017ab1d7-4b48-4486-8f86-968f1f52957e",
+      "base_task_id": "mudoco_qr/79220409-bfc7-5bb9-c400-b459891b14e6",
+      "domain": "reminders",
+      "item_ids": {
+        "CC": "952481ca-c4f0-4c22-8247-3bdba7174635",
+        "AC": "d9778f6f-32db-4100-b755-e9ddd2063b2f",
+        "CI": "1ce48972-bf0c-4ac7-b03d-bceb44dec28f",
+        "AI": "03346505-bc77-4767-859c-c83cb8eab2f8"
+      }
+    }
+  ]
+}

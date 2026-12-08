@@ -1,0 +1,134 @@
+{
+  "source": "https://huggingface.co/datasets/microsoft/rifts",
+  "paper": "https://arxiv.org/html/2503.13975v1",
+  "dataset_license_listing": "ODC-By",
+  "upstream_revision": "ec00d423e076f503f549f84bff43dcd5e65f25a7",
+  "test_parquet_sha256": "342c8b61e0db0638a5650d46d288f5542188af5d7e9beadabbc0fc2559c76fcc",
+  "selection_seed": 41017,
+  "staging_sha256": "b99c55f2304dce07d68068433afb1052d92dfb09d07fbed2ac96ecaaa33e8e34",
+  "ordinal_base": 1,
+  "screened": 64,
+  "eligible": 51,
+  "rows": [
+    {
+      "source_ordinal": 544,
+      "label": "ambiguous",
+      "input_sha256": "862eba0b43c1345982827b5e2ba640285b0ed549d9cc396ee9fc7cef7d1fe8a3"
+    },
+    {
+      "source_ordinal": 311,
+      "label": "none",
+      "input_sha256": "3f0eb22e635d613c07c469d2abe3ee3ed843ff9dc3e44c673c2554a5ed1fe058"
+    },
+    {
+      "source_ordinal": 378,
+      "label": "none",
+      "input_sha256": "37408b8618065256085f6d4a93c9c1ed6dcbcc1d85f5be1132183eac9b0a4fb0"
+    },
+    {
+      "source_ordinal": 432,
+      "label": "none",
+      "input_sha256": "1771ef9564adaf94207ce114c92458f38515436656a8e7763cf1c29163181efc"
+    },
+    {
+      "source_ordinal": 9,
+      "label": "addressing",
+      "input_sha256": "7d26ac11106be719108ce367c927bd82a991635a87fd7ede93e4bf2a91d66f81"
+    },
+    {
+      "source_ordinal": 97,
+      "label": "addressing",
+      "input_sha256": "47513a3a738ca43c23f7967c35d296aebfcad9a3af6e94295ec9ddfcda6afe05"
+    },
+    {
+      "source_ordinal": 222,
+      "label": "advancing",
+      "input_sha256": "489678acba4b78c525874ba8ba8e98c5bea0f5317e31c55a1339957b72d140c2"
+    },
+    {
+      "source_ordinal": 181,
+      "label": "advancing",
+      "input_sha256": "8c1407a2b9e941da49f84abef16edf88a2a271246bccaac12e7172e6fcc92c4c"
+    },
+    {
+      "source_ordinal": 327,
+      "label": "none",
+      "input_sha256": "9c12183ee25ce90d2404125af1e65a8eba10d84686a4ad42a5ae190cfe6ae285"
+    },
+    {
+      "source_ordinal": 513,
+      "label": "ambiguous",
+      "input_sha256": "d365f63eeef8f5231e73d616c218fbf2c7c1a006329e4224459e282b1232c58d"
+    },
+    {
+      "source_ordinal": 5,
+      "label": "addressing",
+      "input_sha256": "50813feee510d7a9e90653b656ac1d03d82d187f983e952205cef7face286530"
+    },
+    {
+      "source_ordinal": 565,
+      "label": "ambiguous",
+      "input_sha256": "b46b33838f2eb6ee0da95d96baec5e38cf2f4e1ed827a683daa8a0805eb76271"
+    },
+    {
+      "source_ordinal": 491,
+      "label": "ambiguous",
+      "input_sha256": "7a3e231844335e0409105bd8016a15c1ccdb300720b22e9932db6d309a4a0ab9"
+    },
+    {
+      "source_ordinal": 460,
+      "label": "ambiguous",
+      "input_sha256": "1b9c69e73e1bdb4798ed3d1304dc53cb2a0766785ef866025074fc33cad540ff"
+    },
+    {
+      "source_ordinal": 426,
+      "label": "none",
+      "input_sha256": "4fa0055010e52f2025f16797c44b9df2f752a4f0306c361ccec3ba2a217faac8"
+    },
+    {
+      "source_ordinal": 209,
+      "label": "advancing",
+      "input_sha256": "fc0ed681107a35b6ff9f51aa6f8ccff81be80a2b601b9743b17e693fb88ed61a"
+    },
+    {
+      "source_ordinal": 316,
+      "label": "none",
+      "input_sha256": "ef0eeee59f2e6ab429d6cc3ca428f102475ffd53f787afb43209fd0bf358cd80"
+    },
+    {
+      "source_ordinal": 58,
+      "label": "addressing",
+      "input_sha256": "a2956c72ffa22aeaad7738454c8c84d37eb3925a4f0b902c51eecc8cc6295f07"
+    },
+    {
+      "source_ordinal": 176,
+      "label": "advancing",
+      "input_sha256": "521a661b191a533252fdaeba8e1d60c038847014546b1017d9bc2bb91fbfe26c"
+    },
+    {
+      "source_ordinal": 112,
+      "label": "addressing",
+      "input_sha256": "6776f73506ab98f1faa56953b3bf6cf62261f1c0c9b36681954aae3e444705d0"
+    },
+    {
+      "source_ordinal": 66,
+      "label": "addressing",
+      "input_sha256": "36d75052ce88f5ebaaf4f2f1d90987a8b514f87785b77fc240b8ca1c6e879301"
+    },
+    {
+      "source_ordinal": 206,
+      "label": "advancing",
+      "input_sha256": "2ed5aa6f85445e37ac9735571d72dd6083cb4a36f6355017fb3850503a8034dc"
+    },
+    {
+      "source_ordinal": 433,
+      "label": "ambiguous",
+      "input_sha256": "ce513b0e8fb47f04db89634a017a1e1c593b4914ed9a37eb5165a85ed79f8e5c"
+    },
+    {
+      "source_ordinal": 149,
+      "label": "advancing",
+      "input_sha256": "9819d88b66e247543578316542746149983d6e17edb62470aaa2b5390eda6710"
+    }
+  ]
+}

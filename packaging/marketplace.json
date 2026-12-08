@@ -1,0 +1,10 @@
+{
+  "name": "intent-sift-local",
+  "plugins": [
+    {
+      "name": "intent-sift",
+      "source": {"source": "local", "path": "./plugins/intent-sift"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}
+    }
+  ]
+}

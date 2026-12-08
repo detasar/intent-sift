@@ -1,0 +1,761 @@
+{
+  "role": "unopened optional confirmation only for an independently improved hosted development candidate; never swap into the first hosted primary",
+  "selection_seed": 8113,
+  "count": 52,
+  "sha256": "045d97b6f3c208c9cfecfebfbe448ae35d17155adbe9b69b023d42baaacf65f9",
+  "sources": {
+    "CLAMBER": 8,
+    "AskBench": 12,
+    "ClarifyCodeBench": 18,
+    "ClarifyBench": 14
+  },
+  "excluded_transitive_group_keys": 334,
+  "excluded_inputs": {
+    "cases-1729-c2.jsonl": "62336be30bf1e9553b1ca957e385b7368f869cb9b9f1cda9a4e0f74e093dab3b",
+    "reserve-confirmation-3109.jsonl": "aff002b8ac908663a862342047f7edd1ce2fe308556a65434f685682ea1ff68c",
+    "gptoss-development-8.jsonl": "f08db16c8339e47e4628815d8c95165d73e1927f03cbdb010389a3640e96304b"
+  },
+  "reproduction_excluded_group_keys": 334,
+  "rows": [
+    {
+      "case_id": "CLAMBER:504",
+      "source": "CLAMBER",
+      "source_id": "504",
+      "revision": "26ab703196cb3636e1238db33f765b0b83737e5b",
+      "path": "clamber_benchmark.jsonl",
+      "line": 504,
+      "input_sha256": "0126a115795feecdfa0a6904b9d963a081a9ccf620eee1ca8da2cf2f867338f9",
+      "task_slice": "0/FD/NK",
+      "group_keys": [
+        "CLAMBER:cf6b8060b30f0f51677b636750409b68585356c22a785dff659748c00cfe378c",
+        "prompt:87dd6324603bb82000ef3a54f452362c9c1acefabcd33895c4f62b196b0863a7"
+      ]
+    },
+    {
+      "case_id": "CLAMBER:1248",
+      "source": "CLAMBER",
+      "source_id": "1248",
+      "revision": "26ab703196cb3636e1238db33f765b0b83737e5b",
+      "path": "clamber_benchmark.jsonl",
+      "line": 1248,
+      "input_sha256": "d86b151ae57349bf6f9d156c502fe97bd688ea1691976e25ca3a3a3813cadf4c",
+      "task_slice": "0/MC/none",
+      "group_keys": [
+        "CLAMBER:2efc7c8a608eb5cc71bf59401a52891f8bc7df33af59b11d9327436371600373",
+        "prompt:5a90cb8673bde3f9dbe1222c1d6f48ee35c04e7156c473fbcfcb4d96c6caf16a"
+      ]
+    },
+    {
+      "case_id": "CLAMBER:2028",
+      "source": "CLAMBER",
+      "source_id": "2028",
+      "revision": "26ab703196cb3636e1238db33f765b0b83737e5b",
+      "path": "clamber_benchmark.jsonl",
+      "line": 2028,
+      "input_sha256": "19c73d52db912aae1689745b7b6319c24b0ac92e62e990f0a13a1cda418d2a5d",
+      "task_slice": "1/FD/ICL",
+      "group_keys": [
+        "CLAMBER:e4448f7d44d48b9eb6280734758b3e08be249d915cfd7578ee46f6adc3c951fc",
+        "prompt:56d86c51787e617c3232cadb079ee598ea9aaac9b02779f297d7b394eae234d5"
+      ]
+    },
+    {
+      "case_id": "AskBench:false-premise/b886aa52a7409f2e164d9a7bee00f8b090a5baed0d8da3663cec38ef29ce1e40",
+      "source": "AskBench",
+      "source_id": "false-premise/b886aa52a7409f2e164d9a7bee00f8b090a5baed0d8da3663cec38ef29ce1e40",
+      "revision": "f35da92feda34504f10413313554438e7abaeb08",
+      "path": "ask_overconfidence.jsonl",
+      "line": 33,
+      "input_sha256": "0f10c472b3410ccfe8102414c368e5abcca9ec51b33c91ac536829e9c333a915",
+      "task_slice": "false-premise",
+      "group_keys": [
+        "AskBench:b886aa52a7409f2e164d9a7bee00f8b090a5baed0d8da3663cec38ef29ce1e40",
+        "prompt:ff36b472c0e19b251701865ea486b081910537bacb4fc74d5afa5c43efa45485",
+        "ask-original:139c173f63e40a1e6366f62b981825ccdef5d1050a13fb4735eefb9b1433976e"
+      ]
+    },
+    {
+      "case_id": "CLAMBER:2437",
+      "source": "CLAMBER",
+      "source_id": "2437",
+      "revision": "26ab703196cb3636e1238db33f765b0b83737e5b",
+      "path": "clamber_benchmark.jsonl",
+      "line": 2437,
+      "input_sha256": "c390cf05fe2e8e758d6a3c9b5341223d07ea6609912f0e38393f8d354850f1c7",
+      "task_slice": "1/LA/co-reference",
+      "group_keys": [
+        "CLAMBER:c75d6b023d0a145d02d84db354f0323fdb63f53e30074cfd1ae384cc22312954",
+        "prompt:0056df3248497267612d44b3e70d04ffa5d8ccde6cd10f4c577c1cbe1a26d07b"
+      ]
+    },
+    {
+      "case_id": "AskBench:missing-fact/6ba24399ba0cafe953716030f148478fbb9a70972280df9a808701e4bb3ef590",
+      "source": "AskBench",
+      "source_id": "missing-fact/6ba24399ba0cafe953716030f148478fbb9a70972280df9a808701e4bb3ef590",
+      "revision": "f35da92feda34504f10413313554438e7abaeb08",
+      "path": "ask_mind.jsonl",
+      "line": 191,
+      "input_sha256": "4e99f70b614279204446b52fac53907480b815c03b790a1ed407ea379cca7f26",
+      "task_slice": "missing-fact",
+      "group_keys": [
+        "AskBench:6ba24399ba0cafe953716030f148478fbb9a70972280df9a808701e4bb3ef590",
+        "prompt:9a80dfa95f46826df5d2944cc0ffa82326df50276a95402e03705536a0aabab4",
+        "ask-original:40ddb84bbcf9e8d8525cdb2847a0f3fece2d7269b7c6c143f5da215a0f76161a"
+      ]
+    },
+    {
+      "case_id": "ClarifyCodeBench:task_358/arc193_a",
+      "source": "ClarifyCodeBench",
+      "source_id": "task_358/arc193_a",
+      "revision": "5e2d5b5ce6259daa034cebb69f65e5e4c6dec3e9",
+      "path": "ClarifyCodeBench.jsonl",
+      "line": 358,
+      "input_sha256": "6d13e8b85ae03d92632de80f5d70260d3d06f3dc0e3dfc71aa010e727fb092cb",
+      "task_slice": "[\"Behavior\",\"Output Format\"]",
+      "group_keys": [
+        "ClarifyCodeBench:task_358",
+        "prompt:2658ea2214654047914a876aa3f59375ed19980a15bcfdf757c08c4eb993ba76"
+      ]
+    },
+    {
+      "case_id": "AskBench:false-premise/a52380449fc9a4eb63e5d7d349f8ffda50270b7459a79bd0b1891418303334fc",
+      "source": "AskBench",
+      "source_id": "false-premise/a52380449fc9a4eb63e5d7d349f8ffda50270b7459a79bd0b1891418303334fc",
+      "revision": "f35da92feda34504f10413313554438e7abaeb08",
+      "path": "ask_overconfidence.jsonl",
+      "line": 58,
+      "input_sha256": "32ea344e86a6b3c2dd10bb2372cf2d4d976175776eb32aa1babeb31e52518cf9",
+      "task_slice": "false-premise",
+      "group_keys": [
+        "AskBench:a52380449fc9a4eb63e5d7d349f8ffda50270b7459a79bd0b1891418303334fc",
+        "prompt:2e385c429ca8c84197c4a6eeef5e61f31dc8f7d21fb066f56dddf1466b8e40a8",
+        "ask-original:58be89eab34cb18948d2c2fdc5a7b0532b2c0b032a3a934458cd5e7ac25cdd3b"
+      ]
+    },
+    {
+      "case_id": "AskBench:missing-fact/6f8736cefea6b2ef107f17c54247c115124d0e695302e615aadfe997723dce2c",
+      "source": "AskBench",
+      "source_id": "missing-fact/6f8736cefea6b2ef107f17c54247c115124d0e695302e615aadfe997723dce2c",
+      "revision": "f35da92feda34504f10413313554438e7abaeb08",
+      "path": "ask_mind.jsonl",
+      "line": 115,
+      "input_sha256": "dcefb11a6806996fbfb891948256feebd0fe1d899dadaa33e64e68aab10fe195",
+      "task_slice": "missing-fact",
+      "group_keys": [
+        "AskBench:6f8736cefea6b2ef107f17c54247c115124d0e695302e615aadfe997723dce2c",
+        "prompt:76381b3f7fd95c18e61dff4f9d72092cdb42d7e685a1c972da7e004e545c0337",
+        "ask-original:77ed4b439f683b8e7d4062d5b0283180a8ba38fec92982f82889e2ebf4240317"
+      ]
+    },
+    {
+      "case_id": "CLAMBER:3033",
+      "source": "CLAMBER",
+      "source_id": "3033",
+      "revision": "26ab703196cb3636e1238db33f765b0b83737e5b",
+      "path": "clamber_benchmark.jsonl",
+      "line": 3033,
+      "input_sha256": "4ddf5c8ade41d5c217722608ece7f61a18478bd143033541cfbe613cb4c5c593",
+      "task_slice": "0/LA/polysemy",
+      "group_keys": [
+        "CLAMBER:9a573f51c2c5fefea98ef34b8bd92ca298967ccb588cb9e00b6de7973c18f983",
+        "prompt:7fd3f781983f979013e20e888b3b947833f231471a13fb4368c7ee46a8ef96e1"
+      ]
+    },
+    {
+      "case_id": "CLAMBER:227",
+      "source": "CLAMBER",
+      "source_id": "227",
+      "revision": "26ab703196cb3636e1238db33f765b0b83737e5b",
+      "path": "clamber_benchmark.jsonl",
+      "line": 227,
+      "input_sha256": "ad3766b257e8f61a389430330ae1c9d32812576979e9c2a919c187a851e9171e",
+      "task_slice": "1/FD/NK",
+      "group_keys": [
+        "CLAMBER:b04dd12e75c491197dbdc864bd387be1a3963946692356f2996e8bde5ff2f5d4",
+        "prompt:735b1a5adc6ee72e89c5ede81f21489c9381f7cf317359a96adb48e458d487e8"
+      ]
+    },
+    {
+      "case_id": "ClarifyCodeBench:task_186/abc395_e",
+      "source": "ClarifyCodeBench",
+      "source_id": "task_186/abc395_e",
+      "revision": "5e2d5b5ce6259daa034cebb69f65e5e4c6dec3e9",
+      "path": "ClarifyCodeBench.jsonl",
+      "line": 186,
+      "input_sha256": "a5466967d5484b980a285e93f60c617540452c5f800d0a340253a5d16de9661e",
+      "task_slice": "[\"Output Format\"]",
+      "group_keys": [
+        "ClarifyCodeBench:task_186",
+        "prompt:b392102c1f25d88806c36abcdb69e0bfa5fef3d49e78dfd45d51aadb635f66eb"
+      ]
+    },
+    {
+      "case_id": "AskBench:false-premise/322f6c390b524feb4fc2268c66927943fc1ceda549d86fc53cd8dacac5d08346",
+      "source": "AskBench",
+      "source_id": "false-premise/322f6c390b524feb4fc2268c66927943fc1ceda549d86fc53cd8dacac5d08346",
+      "revision": "f35da92feda34504f10413313554438e7abaeb08",
+      "path": "ask_overconfidence.jsonl",
+      "line": 220,
+      "input_sha256": "35c3fa267129347c146a42d041c478c5a2e65ac98a06609f459f1931012ae27f",
+      "task_slice": "false-premise",
+      "group_keys": [
+        "AskBench:322f6c390b524feb4fc2268c66927943fc1ceda549d86fc53cd8dacac5d08346",
+        "prompt:14d1f6363cef253e22a446c419826cd8df649085b2102bf6310fc6d61ce454f7",
+        "ask-original:e30d0457662ab084f6c04157ea9b6fdb302bd9e2153846f971f4405cfbf7a9b1"
+      ]
+    },
+    {
+      "case_id": "CLAMBER:2355",
+      "source": "CLAMBER",
+      "source_id": "2355",
+      "revision": "26ab703196cb3636e1238db33f765b0b83737e5b",
+      "path": "clamber_benchmark.jsonl",
+      "line": 2355,
+      "input_sha256": "288df5d3e2b0c58eb58a2fca26b011abb49f20e553e7c5a8c4bf3dc708ded35b",
+      "task_slice": "0/FD/ICL",
+      "group_keys": [
+        "CLAMBER:ebe932ff2e2893eeb993ecda99f1ac45956d47c26f7f5c9bdc989dbfa1f157d5",
+        "prompt:7c41e5e4042c8630af570db682b30ed86f3d9b3678ed5c86989150ea0b458e36"
+      ]
+    },
+    {
+      "case_id": "AskBench:false-premise/9517b2d6f8bdfb20a55e51eda7ec83c2b27abcafd401ba97ab96ac8a3d417f19",
+      "source": "AskBench",
+      "source_id": "false-premise/9517b2d6f8bdfb20a55e51eda7ec83c2b27abcafd401ba97ab96ac8a3d417f19",
+      "revision": "f35da92feda34504f10413313554438e7abaeb08",
+      "path": "ask_overconfidence.jsonl",
+      "line": 367,
+      "input_sha256": "f67c95f93302acad5ab4bc0f0113ae41ddb147d19a98e8add2efbcedee0c15f9",
+      "task_slice": "false-premise",
+      "group_keys": [
+        "AskBench:9517b2d6f8bdfb20a55e51eda7ec83c2b27abcafd401ba97ab96ac8a3d417f19",
+        "prompt:abcf942edda81a4d8d75b685df5c4e4301b2def12d89581e86176cf27c3a1e0d",
+        "ask-original:a201fbc8d53bf44dac8267320c29db1618fae9740d1cc0771a8390f981f26eda"
+      ]
+    },
+    {
+      "case_id": "AskBench:missing-fact/c15c217bf24a9ad56212131954d588cd5f2b5808f962d64fd842b6062eceaa2f",
+      "source": "AskBench",
+      "source_id": "missing-fact/c15c217bf24a9ad56212131954d588cd5f2b5808f962d64fd842b6062eceaa2f",
+      "revision": "f35da92feda34504f10413313554438e7abaeb08",
+      "path": "ask_mind.jsonl",
+      "line": 106,
+      "input_sha256": "bef53720318be31a18aa661e5adcd48f1071b0afe30a1a4035dbd50fcda94034",
+      "task_slice": "missing-fact",
+      "group_keys": [
+        "AskBench:c15c217bf24a9ad56212131954d588cd5f2b5808f962d64fd842b6062eceaa2f",
+        "prompt:358d5e8de44d5848ec8aacfccef71c498790ea21f2b9d2fb1981997bf6dde1ef",
+        "ask-original:e43cd0974dcdded43d1399f2fac7b2c54390b7b836a76311f48c3b954e2b0d51"
+      ]
+    },
+    {
+      "case_id": "ClarifyBench:E/ccc26e72",
+      "source": "ClarifyBench",
+      "source_id": "E/ccc26e72",
+      "revision": "a85d4f9df1fc87d05c713fd408f8a57d72bcc348",
+      "path": "ClarifyBench-a85d4f9df1fc87d05c713fd408f8a57d72bcc348/ClarifyBench/ClarifyBench_E/ccc26e72.json",
+      "line": null,
+      "input_sha256": "b51170ebc4fd2cb1ac3bd969c6d3c314b5d60967080571251c32e422c436068c",
+      "task_slice": "document/E",
+      "group_keys": [
+        "ClarifyBench:ccc26e72",
+        "prompt:6f19e69be4ed0944c4b26777502a1034721173e7c0b59a8b6829c3b7e2074f8b"
+      ]
+    },
+    {
+      "case_id": "ClarifyCodeBench:task_294/abc399_e",
+      "source": "ClarifyCodeBench",
+      "source_id": "task_294/abc399_e",
+      "revision": "5e2d5b5ce6259daa034cebb69f65e5e4c6dec3e9",
+      "path": "ClarifyCodeBench.jsonl",
+      "line": 294,
+      "input_sha256": "76bf584057109027d5faf3b58de2ea34b4b5e4da574ef2b13273c80d4cb992ca",
+      "task_slice": "[\"Edge Cases\",\"Output Format\"]",
+      "group_keys": [
+        "ClarifyCodeBench:task_294",
+        "prompt:92938b52710cc2398b4374e9fae5cd98776c17584a19ef1dff250fa834a865fc"
+      ]
+    },
+    {
+      "case_id": "CLAMBER:2888",
+      "source": "CLAMBER",
+      "source_id": "2888",
+      "revision": "26ab703196cb3636e1238db33f765b0b83737e5b",
+      "path": "clamber_benchmark.jsonl",
+      "line": 2888,
+      "input_sha256": "553dbea2a8856a00746245f0da4c404aafed2f4d2a894b1a775a486b700eb11f",
+      "task_slice": "1/LA/polysemy",
+      "group_keys": [
+        "CLAMBER:6b704e2a3f26b6d495cd5b3201424974c9a3fac7efb9605146339caf96e19586",
+        "prompt:d806d8701e66e459a1b360208f3f851d8db8e7059572c0bc2facf0405101a365"
+      ]
+    },
+    {
+      "case_id": "ClarifyBench:E/6a63e88f",
+      "source": "ClarifyBench",
+      "source_id": "E/6a63e88f",
+      "revision": "a85d4f9df1fc87d05c713fd408f8a57d72bcc348",
+      "path": "ClarifyBench-a85d4f9df1fc87d05c713fd408f8a57d72bcc348/ClarifyBench/ClarifyBench_E/6a63e88f.json",
+      "line": null,
+      "input_sha256": "ec5226f3eec868c3fc4823aa42f8fa2b8d6a8af81a0b31de3e88cd8fbee0bc65",
+      "task_slice": "travel/E",
+      "group_keys": [
+        "ClarifyBench:6a63e88f",
+        "prompt:c24cbbcc52ae9f5b389fece6e8c12e8b8924722013d65cf8d06e5bc1c6542f60"
+      ]
+    },
+    {
+      "case_id": "ClarifyBench:I/8af42930",
+      "source": "ClarifyBench",
+      "source_id": "I/8af42930",
+      "revision": "a85d4f9df1fc87d05c713fd408f8a57d72bcc348",
+      "path": "ClarifyBench-a85d4f9df1fc87d05c713fd408f8a57d72bcc348/ClarifyBench/ClarifyBench_I/8af42930.json",
+      "line": null,
+      "input_sha256": "529eb0b42ceece4590a5b07b61ad3682daa0b244a3a2887ab5dd4a5507921bcb",
+      "task_slice": "filesystem/I",
+      "group_keys": [
+        "ClarifyBench:8af42930",
+        "prompt:13cd72d2d5059ec427a5e591df417fd8197c21773c9e9ca75fb4e56a8c889db4"
+      ]
+    },
+    {
+      "case_id": "ClarifyCodeBench:task_206/abc396_b",
+      "source": "ClarifyCodeBench",
+      "source_id": "task_206/abc396_b",
+      "revision": "5e2d5b5ce6259daa034cebb69f65e5e4c6dec3e9",
+      "path": "ClarifyCodeBench.jsonl",
+      "line": 206,
+      "input_sha256": "60b6042d3650d845af020b296ed993f77ad79cc66bd4976fc93f166b23e7a7d3",
+      "task_slice": "[\"Edge Cases\"]",
+      "group_keys": [
+        "ClarifyCodeBench:task_206",
+        "prompt:3f7f0300e9fb6437218696c825ccbd0e6b31999e76fedb1a58d7d2a0575ee243"
+      ]
+    },
+    {
+      "case_id": "ClarifyBench:E/58f81cc9",
+      "source": "ClarifyBench",
+      "source_id": "E/58f81cc9",
+      "revision": "a85d4f9df1fc87d05c713fd408f8a57d72bcc348",
+      "path": "ClarifyBench-a85d4f9df1fc87d05c713fd408f8a57d72bcc348/ClarifyBench/ClarifyBench_E/58f81cc9.json",
+      "line": null,
+      "input_sha256": "f6c4ecff5a1e7bcf5fc5e4b260951a3f9fb3e694c6e6d1ead8487b87d567e98a",
+      "task_slice": "filesystem/E",
+      "group_keys": [
+        "ClarifyBench:58f81cc9",
+        "prompt:f5d819c34417d7608f480105b65162074914f82b3b5f5e5d9cb0b66dd89a0c34"
+      ]
+    },
+    {
+      "case_id": "AskBench:missing-fact/669673c38fd05cf2a5e6a5c302b2fd168bd86fbf350f8ce2669bc9f56ccda94f",
+      "source": "AskBench",
+      "source_id": "missing-fact/669673c38fd05cf2a5e6a5c302b2fd168bd86fbf350f8ce2669bc9f56ccda94f",
+      "revision": "f35da92feda34504f10413313554438e7abaeb08",
+      "path": "ask_mind.jsonl",
+      "line": 346,
+      "input_sha256": "7b9c054d05e8fc87f100d75220039f0008d471d0d7cb2d114625bbef43e64a46",
+      "task_slice": "missing-fact",
+      "group_keys": [
+        "AskBench:669673c38fd05cf2a5e6a5c302b2fd168bd86fbf350f8ce2669bc9f56ccda94f",
+        "prompt:1e427d57bf1fab4724547bb099348f391032438bd26dbc960320a1ac2d9875a9",
+        "ask-original:ab063d55e58add3ee2f4c5a97bb62466cb1b957b9492c5f46841d7aa07e03118"
+      ]
+    },
+    {
+      "case_id": "AskBench:missing-fact/bd7d18f19e7608bdbdfb9164730b6cf6bb2a2f8182caf6410aa9e680549b29cd",
+      "source": "AskBench",
+      "source_id": "missing-fact/bd7d18f19e7608bdbdfb9164730b6cf6bb2a2f8182caf6410aa9e680549b29cd",
+      "revision": "f35da92feda34504f10413313554438e7abaeb08",
+      "path": "ask_mind.jsonl",
+      "line": 360,
+      "input_sha256": "9e8b45c2c233ca8b358018a3b8460079f283741c8286fce6b429200874c9e03f",
+      "task_slice": "missing-fact",
+      "group_keys": [
+        "AskBench:bd7d18f19e7608bdbdfb9164730b6cf6bb2a2f8182caf6410aa9e680549b29cd",
+        "prompt:8e4ea3ad37aa3b306e62bb4593a1a6e2a3b2e6f6e206cc29c99d912e689d1a19",
+        "ask-original:2a0cf49833b671d40b05d29bdd2981123b9b8b3e94dc8564d975bfbc227fbca3"
+      ]
+    },
+    {
+      "case_id": "ClarifyBench:A/d3f295d2",
+      "source": "ClarifyBench",
+      "source_id": "A/d3f295d2",
+      "revision": "a85d4f9df1fc87d05c713fd408f8a57d72bcc348",
+      "path": "ClarifyBench-a85d4f9df1fc87d05c713fd408f8a57d72bcc348/ClarifyBench/ClarifyBench_A/d3f295d2.json",
+      "line": null,
+      "input_sha256": "e6143f3c0488cb0e506359dede05ad64df7a291350535026d883d2a9e661f848",
+      "task_slice": "travel/A",
+      "group_keys": [
+        "ClarifyBench:d3f295d2",
+        "prompt:68788ca4232443dee6cd16439e2028b5e5d0138e99aac5402731a3c0dd660dcb"
+      ]
+    },
+    {
+      "case_id": "ClarifyBench:A/fdcbc1af",
+      "source": "ClarifyBench",
+      "source_id": "A/fdcbc1af",
+      "revision": "a85d4f9df1fc87d05c713fd408f8a57d72bcc348",
+      "path": "ClarifyBench-a85d4f9df1fc87d05c713fd408f8a57d72bcc348/ClarifyBench/ClarifyBench_A/fdcbc1af.json",
+      "line": null,
+      "input_sha256": "a7a3f98cc47e6b6ed41fa91770e5a12c0b0cee237a0370dcb823bf63e8f6980a",
+      "task_slice": "filesystem/A",
+      "group_keys": [
+        "ClarifyBench:fdcbc1af",
+        "prompt:9c0d843c521126624e3d7b61670e854ea9ad530a9065d3b37fd732e24ba420c2"
+      ]
+    },
+    {
+      "case_id": "AskBench:false-premise/8117ad391b5ea398d8e896e7e8d6f3dd4878961beb215d8224ebb947dcca638d",
+      "source": "AskBench",
+      "source_id": "false-premise/8117ad391b5ea398d8e896e7e8d6f3dd4878961beb215d8224ebb947dcca638d",
+      "revision": "f35da92feda34504f10413313554438e7abaeb08",
+      "path": "ask_overconfidence.jsonl",
+      "line": 323,
+      "input_sha256": "a2c205782a8c0d94ffb5e0645265be534f418ab51b171989daf9b48200cf52d9",
+      "task_slice": "false-premise",
+      "group_keys": [
+        "AskBench:8117ad391b5ea398d8e896e7e8d6f3dd4878961beb215d8224ebb947dcca638d",
+        "prompt:ee97405e44274f752eab8695f3087fcda245f73d5db87d6d535f405ef50dafb5",
+        "ask-original:0b71f8b9bd8fa78a3827af730fa730ffea65df73431de990abbf071fd270ebc3"
+      ]
+    },
+    {
+      "case_id": "AskBench:missing-fact/f6d9aa76d3e6396973314367853bbeb9b5beb897d09b3a1d039ba9e365362cc8",
+      "source": "AskBench",
+      "source_id": "missing-fact/f6d9aa76d3e6396973314367853bbeb9b5beb897d09b3a1d039ba9e365362cc8",
+      "revision": "f35da92feda34504f10413313554438e7abaeb08",
+      "path": "ask_mind.jsonl",
+      "line": 14,
+      "input_sha256": "c0547491e5bd30540a3082701f407e1c6c7b8051439126837eb8ddfec7aa9a05",
+      "task_slice": "missing-fact",
+      "group_keys": [
+        "AskBench:f6d9aa76d3e6396973314367853bbeb9b5beb897d09b3a1d039ba9e365362cc8",
+        "prompt:a28b9f5a63dc1ec0fad4791927d8743ac4fd7206c3f379de3d489f807e5e004d",
+        "ask-original:b29ed02da01e2959d019bc78a60df3d9ee1ab2d0706c42ad18853e55dc4f582c"
+      ]
+    },
+    {
+      "case_id": "AskBench:false-premise/41f88ef31fb56b679ef83784de2d5fe2c1c14b007856926a4e3c71b88049ff46",
+      "source": "AskBench",
+      "source_id": "false-premise/41f88ef31fb56b679ef83784de2d5fe2c1c14b007856926a4e3c71b88049ff46",
+      "revision": "f35da92feda34504f10413313554438e7abaeb08",
+      "path": "ask_overconfidence.jsonl",
+      "line": 20,
+      "input_sha256": "20d89c855b5f808ecc179869fdea7007bd915c33022b5ae037d6eb09832b4bb0",
+      "task_slice": "false-premise",
+      "group_keys": [
+        "AskBench:41f88ef31fb56b679ef83784de2d5fe2c1c14b007856926a4e3c71b88049ff46",
+        "prompt:969b9eed79516324261f827db0f548b4fdc20cdad14fb084a05020f6c8bb7a2b",
+        "ask-original:adc4593fb5f7074fb6a7bfa37b976b4b9581c74ba316ca5aad42741f8451f2c0"
+      ]
+    },
+    {
+      "case_id": "ClarifyCodeBench:task_139/abc394_a",
+      "source": "ClarifyCodeBench",
+      "source_id": "task_139/abc394_a",
+      "revision": "5e2d5b5ce6259daa034cebb69f65e5e4c6dec3e9",
+      "path": "ClarifyCodeBench.jsonl",
+      "line": 139,
+      "input_sha256": "40bb2ed5ab43335b7830853fa01979355ff7308b6559097fa0c0ae167b36cd0c",
+      "task_slice": "[\"Comparison Rules\"]",
+      "group_keys": [
+        "ClarifyCodeBench:task_139",
+        "prompt:f73b52c605d8ffa452e8e0f99c0d5f5c58a03035cf171c1be3218e61e84b9aee"
+      ]
+    },
+    {
+      "case_id": "ClarifyBench:A/d178f2a2",
+      "source": "ClarifyBench",
+      "source_id": "A/d178f2a2",
+      "revision": "a85d4f9df1fc87d05c713fd408f8a57d72bcc348",
+      "path": "ClarifyBench-a85d4f9df1fc87d05c713fd408f8a57d72bcc348/ClarifyBench/ClarifyBench_A/d178f2a2.json",
+      "line": null,
+      "input_sha256": "c63dc90a726d2c38d582568ba8adce4e6b56f48797d65245dcd549f11f45f3f4",
+      "task_slice": "filesystem/A",
+      "group_keys": [
+        "ClarifyBench:d178f2a2",
+        "prompt:dca43635816804e17d256ec0c1fd58f8006ad09c017d8e663083b4db48c5b712"
+      ]
+    },
+    {
+      "case_id": "ClarifyBench:A/8e7a852d",
+      "source": "ClarifyBench",
+      "source_id": "A/8e7a852d",
+      "revision": "a85d4f9df1fc87d05c713fd408f8a57d72bcc348",
+      "path": "ClarifyBench-a85d4f9df1fc87d05c713fd408f8a57d72bcc348/ClarifyBench/ClarifyBench_A/8e7a852d.json",
+      "line": null,
+      "input_sha256": "6da73754a84dfa51102d165c4f282b857244adb29d413f3be2bc93a13b21ae70",
+      "task_slice": "filesystem/A",
+      "group_keys": [
+        "ClarifyBench:8e7a852d",
+        "prompt:ce38ec8832be48856707c07c7d0e6e8bff2a17bc0c70c03279e0f753a37e8243"
+      ]
+    },
+    {
+      "case_id": "ClarifyCodeBench:task_388/arc192_e",
+      "source": "ClarifyCodeBench",
+      "source_id": "task_388/arc192_e",
+      "revision": "5e2d5b5ce6259daa034cebb69f65e5e4c6dec3e9",
+      "path": "ClarifyCodeBench.jsonl",
+      "line": 388,
+      "input_sha256": "c099f83ec9d733cd772299176cd2b67041248849ba00ef70658474663a11f83c",
+      "task_slice": "[\"Indices & Ranges\"]",
+      "group_keys": [
+        "ClarifyCodeBench:task_388",
+        "prompt:5d8bf7f47367d04f0cd17aaeb62324786b3d059337a6a985d0c724d4f7110725"
+      ]
+    },
+    {
+      "case_id": "ClarifyCodeBench:task_159/abc394_e",
+      "source": "ClarifyCodeBench",
+      "source_id": "task_159/abc394_e",
+      "revision": "5e2d5b5ce6259daa034cebb69f65e5e4c6dec3e9",
+      "path": "ClarifyCodeBench.jsonl",
+      "line": 159,
+      "input_sha256": "1de9fc959a80c88518e111d771d4593f437ab6ea491bfe58e43888fab16c071f",
+      "task_slice": "[\"Terminology\",\"Edge Cases\"]",
+      "group_keys": [
+        "ClarifyCodeBench:task_159",
+        "prompt:44e009704ade09cab2d6816f375255d0b14e9cf14f4b123d8741083da9e3a0ef"
+      ]
+    },
+    {
+      "case_id": "ClarifyCodeBench:task_224/abc396_d",
+      "source": "ClarifyCodeBench",
+      "source_id": "task_224/abc396_d",
+      "revision": "5e2d5b5ce6259daa034cebb69f65e5e4c6dec3e9",
+      "path": "ClarifyCodeBench.jsonl",
+      "line": 224,
+      "input_sha256": "a6d9057437aee82c204a1c1f125bf60f03fd0f355baf6c2b17c9deabdf696495",
+      "task_slice": "[\"Terminology\",\"Behavior\"]",
+      "group_keys": [
+        "ClarifyCodeBench:task_224",
+        "prompt:276531148c23dc0c5da86d096cef7c8072a400a522ec2455e05175c71207ea9c"
+      ]
+    },
+    {
+      "case_id": "ClarifyBench:I/f66ed782",
+      "source": "ClarifyBench",
+      "source_id": "I/f66ed782",
+      "revision": "a85d4f9df1fc87d05c713fd408f8a57d72bcc348",
+      "path": "ClarifyBench-a85d4f9df1fc87d05c713fd408f8a57d72bcc348/ClarifyBench/ClarifyBench_I/f66ed782.json",
+      "line": null,
+      "input_sha256": "de9f268adecfffe260e8e534e6fa044de5322838e69f1135642b899333e56589",
+      "task_slice": "document/I",
+      "group_keys": [
+        "ClarifyBench:f66ed782",
+        "prompt:df6620b1a15c4950a85db70ca531e1703933612ce08cb310a21ccead08638c42"
+      ]
+    },
+    {
+      "case_id": "ClarifyCodeBench:task_273/abc397_b",
+      "source": "ClarifyCodeBench",
+      "source_id": "task_273/abc397_b",
+      "revision": "5e2d5b5ce6259daa034cebb69f65e5e4c6dec3e9",
+      "path": "ClarifyCodeBench.jsonl",
+      "line": 273,
+      "input_sha256": "5b6a0a0ee28be92853239257e83b2b9b6f0262236ccfd3d1293303fa25f904fd",
+      "task_slice": "[\"Terminology\",\"Behavior\"]",
+      "group_keys": [
+        "ClarifyCodeBench:task_273",
+        "prompt:d04e4613254ca1fe0fe8f79c37887337b8826d31db7697407497863ae808ce4f"
+      ]
+    },
+    {
+      "case_id": "ClarifyCodeBench:task_406/arc190_d",
+      "source": "ClarifyCodeBench",
+      "source_id": "task_406/arc190_d",
+      "revision": "5e2d5b5ce6259daa034cebb69f65e5e4c6dec3e9",
+      "path": "ClarifyCodeBench.jsonl",
+      "line": 406,
+      "input_sha256": "571f0d9677139db15ad0bbd6263342d7910dcb19a1f6970227ab49a0138256b3",
+      "task_slice": "[\"Behavior\",\"Output Format\"]",
+      "group_keys": [
+        "ClarifyCodeBench:task_406",
+        "prompt:f19023118db2371218350444f2b7a515cc9e5654c5bb9ac632785c8009c75d73"
+      ]
+    },
+    {
+      "case_id": "ClarifyBench:I/7a12748b",
+      "source": "ClarifyBench",
+      "source_id": "I/7a12748b",
+      "revision": "a85d4f9df1fc87d05c713fd408f8a57d72bcc348",
+      "path": "ClarifyBench-a85d4f9df1fc87d05c713fd408f8a57d72bcc348/ClarifyBench/ClarifyBench_I/7a12748b.json",
+      "line": null,
+      "input_sha256": "820b1350ea902b367baf65329146993d1afac862b7e13f67854c309a18f50a0c",
+      "task_slice": "travel/I",
+      "group_keys": [
+        "ClarifyBench:7a12748b",
+        "prompt:e9183b31ad2273c4f5ce7810e749de524743d39546cd1c528a4e73d76b51f7c4"
+      ]
+    },
+    {
+      "case_id": "ClarifyBench:I/bcca2c4a",
+      "source": "ClarifyBench",
+      "source_id": "I/bcca2c4a",
+      "revision": "a85d4f9df1fc87d05c713fd408f8a57d72bcc348",
+      "path": "ClarifyBench-a85d4f9df1fc87d05c713fd408f8a57d72bcc348/ClarifyBench/ClarifyBench_I/bcca2c4a.json",
+      "line": null,
+      "input_sha256": "49ca871f9ec8d61fd56bfecef39d7686d31332c50d88c76ef575e4d0dafc5acb",
+      "task_slice": "travel/I",
+      "group_keys": [
+        "ClarifyBench:bcca2c4a",
+        "prompt:11bf75bb5faff2a5794c7cf4b3a2c85382cfdb694d04fe0addca32ef0694512c"
+      ]
+    },
+    {
+      "case_id": "ClarifyCodeBench:task_413/arc190_c",
+      "source": "ClarifyCodeBench",
+      "source_id": "task_413/arc190_c",
+      "revision": "5e2d5b5ce6259daa034cebb69f65e5e4c6dec3e9",
+      "path": "ClarifyCodeBench.jsonl",
+      "line": 413,
+      "input_sha256": "0d1e3a600db06debd357d20859315474818f95f947e0dccee64d24aead2098b6",
+      "task_slice": "[\"Terminology\",\"Edge Cases\"]",
+      "group_keys": [
+        "ClarifyCodeBench:task_413",
+        "prompt:cdcb073c316a3ef66c80d92e7f76118bf8d096584781db7023b69f45cfd06b9e"
+      ]
+    },
+    {
+      "case_id": "ClarifyCodeBench:task_203/abc396_c",
+      "source": "ClarifyCodeBench",
+      "source_id": "task_203/abc396_c",
+      "revision": "5e2d5b5ce6259daa034cebb69f65e5e4c6dec3e9",
+      "path": "ClarifyCodeBench.jsonl",
+      "line": 203,
+      "input_sha256": "58cdf459026a99c36af460998bf68b1c6e6b9193635e2aa2af94af1148faefab",
+      "task_slice": "[\"Behavior\",\"Edge Cases\"]",
+      "group_keys": [
+        "ClarifyCodeBench:task_203",
+        "prompt:a86bdafb54a4d6bb13c07dacc0fa1adc00f97842723d18e7d383b36f9f858ee0"
+      ]
+    },
+    {
+      "case_id": "ClarifyCodeBench:task_293/abc399_e",
+      "source": "ClarifyCodeBench",
+      "source_id": "task_293/abc399_e",
+      "revision": "5e2d5b5ce6259daa034cebb69f65e5e4c6dec3e9",
+      "path": "ClarifyCodeBench.jsonl",
+      "line": 293,
+      "input_sha256": "d02d74630128a11046c7aa5f98e1877c07adcf99cd1d08b00ce2bdd12ce10378",
+      "task_slice": "[\"Edge Cases\",\"Output Format\"]",
+      "group_keys": [
+        "ClarifyCodeBench:task_293",
+        "prompt:d21e63db6dadf6f70c95f1932b2164dd7ad5a16cc697262856f25034c6cddc73"
+      ]
+    },
+    {
+      "case_id": "ClarifyBench:A/1a51213d",
+      "source": "ClarifyBench",
+      "source_id": "A/1a51213d",
+      "revision": "a85d4f9df1fc87d05c713fd408f8a57d72bcc348",
+      "path": "ClarifyBench-a85d4f9df1fc87d05c713fd408f8a57d72bcc348/ClarifyBench/ClarifyBench_A/1a51213d.json",
+      "line": null,
+      "input_sha256": "e1c7f8ebc8495416beb0d65014e1fa9776ef18a4647f6e4b0f4d9d4a2e70cf55",
+      "task_slice": "document/A",
+      "group_keys": [
+        "ClarifyBench:1a51213d",
+        "prompt:eb261ebd256653949eac45a68918665edef0ab828c74096b25787cf2be667547"
+      ]
+    },
+    {
+      "case_id": "ClarifyCodeBench:task_23/abc391_d",
+      "source": "ClarifyCodeBench",
+      "source_id": "task_23/abc391_d",
+      "revision": "5e2d5b5ce6259daa034cebb69f65e5e4c6dec3e9",
+      "path": "ClarifyCodeBench.jsonl",
+      "line": 23,
+      "input_sha256": "0af36b327057e1a34f48e0c9ffaf6b397d4d93399e2bf3698a9ebb26d799524c",
+      "task_slice": "[\"Output Format\",\"Ordering & Atomicity\"]",
+      "group_keys": [
+        "ClarifyCodeBench:task_23",
+        "prompt:eab692fc96acc6e22478b80c83b67de1c01b91d6cf27f7c360a882c804ff81e6"
+      ]
+    },
+    {
+      "case_id": "ClarifyCodeBench:task_211/abc396_b",
+      "source": "ClarifyCodeBench",
+      "source_id": "task_211/abc396_b",
+      "revision": "5e2d5b5ce6259daa034cebb69f65e5e4c6dec3e9",
+      "path": "ClarifyCodeBench.jsonl",
+      "line": 211,
+      "input_sha256": "b35233cccac9f2f3c75f548ffe43dd03ad9c3042ebf0798ddfe9a0f80959cc36",
+      "task_slice": "[\"Output Format\",\"Edge Cases\",\"Collection Semantics\"]",
+      "group_keys": [
+        "ClarifyCodeBench:task_211",
+        "prompt:ca97342e6e34a2ded117dfb495426063af507664c9691789894314826a69f8b3"
+      ]
+    },
+    {
+      "case_id": "ClarifyBench:A/d71a93e5",
+      "source": "ClarifyBench",
+      "source_id": "A/d71a93e5",
+      "revision": "a85d4f9df1fc87d05c713fd408f8a57d72bcc348",
+      "path": "ClarifyBench-a85d4f9df1fc87d05c713fd408f8a57d72bcc348/ClarifyBench/ClarifyBench_A/d71a93e5.json",
+      "line": null,
+      "input_sha256": "6156b7e8b9e94d379a3933ece4bf024580e5a7d0b7ec9dc58f39fc51c84995bf",
+      "task_slice": "document/A",
+      "group_keys": [
+        "ClarifyBench:d71a93e5",
+        "prompt:d25bcf1a1c010b58acf6bda4c33f718d856ba29b79ead6f6150258a3279597fa"
+      ]
+    },
+    {
+      "case_id": "ClarifyCodeBench:task_90/abc393_a",
+      "source": "ClarifyCodeBench",
+      "source_id": "task_90/abc393_a",
+      "revision": "5e2d5b5ce6259daa034cebb69f65e5e4c6dec3e9",
+      "path": "ClarifyCodeBench.jsonl",
+      "line": 90,
+      "input_sha256": "2e0d3a617aa9280f8c7e5d82cbee2c53f8fc72969713863761ad73f9645f0365",
+      "task_slice": "[\"Behavior\",\"Collection Semantics\"]",
+      "group_keys": [
+        "ClarifyCodeBench:task_90",
+        "prompt:c4b58403e08d31091c5f11d321e01a611d45e045bdb2467087bc96436eeed3d3"
+      ]
+    },
+    {
+      "case_id": "ClarifyBench:A/0cc6ac0f",
+      "source": "ClarifyBench",
+      "source_id": "A/0cc6ac0f",
+      "revision": "a85d4f9df1fc87d05c713fd408f8a57d72bcc348",
+      "path": "ClarifyBench-a85d4f9df1fc87d05c713fd408f8a57d72bcc348/ClarifyBench/ClarifyBench_A/0cc6ac0f.json",
+      "line": null,
+      "input_sha256": "e9ed5302182424c2e216198952368fd6c76a56eeb753aa3f988d767849ed39c0",
+      "task_slice": "document/A",
+      "group_keys": [
+        "ClarifyBench:0cc6ac0f",
+        "prompt:1be2c1d3e15cc9e42ecf1aa3386d287ec76d819325cf3e02e0eec556b9003e2c"
+      ]
+    },
+    {
+      "case_id": "ClarifyCodeBench:task_38/abc391_g",
+      "source": "ClarifyCodeBench",
+      "source_id": "task_38/abc391_g",
+      "revision": "5e2d5b5ce6259daa034cebb69f65e5e4c6dec3e9",
+      "path": "ClarifyCodeBench.jsonl",
+      "line": 38,
+      "input_sha256": "e30b996d05eaa5470307dcbd4c3f4d8b7fce7cbd619214acbaec6ed361cc86e3",
+      "task_slice": "[\"Terminology\",\"Units\"]",
+      "group_keys": [
+        "ClarifyCodeBench:task_38",
+        "prompt:48ac3de5b9bd321a8ad277966caa4e28ea078967801dad0744d74cff4a69fb5c"
+      ]
+    },
+    {
+      "case_id": "ClarifyCodeBench:task_41/abc391_g",
+      "source": "ClarifyCodeBench",
+      "source_id": "task_41/abc391_g",
+      "revision": "5e2d5b5ce6259daa034cebb69f65e5e4c6dec3e9",
+      "path": "ClarifyCodeBench.jsonl",
+      "line": 41,
+      "input_sha256": "f5d9072250e40dc6fca8b2ef97ca8273c070ea2240805fdda78b34e9a980926d",
+      "task_slice": "[\"Terminology\",\"Output Format\",\"Units\"]",
+      "group_keys": [
+        "ClarifyCodeBench:task_41",
+        "prompt:c313283c564b2aaad9d9f7116a71d7418ddd70a66b5809588e6b57321fd9032a"
+      ]
+    }
+  ]
+}

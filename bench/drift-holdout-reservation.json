@@ -1,0 +1,145 @@
+{
+  "source": "Drift-Bench++ WebShop",
+  "revision": "f4e0101314569f8d7870aa2b0f7cf3a71e30dde2",
+  "archive_sha256": "f9559f7bf308b049e8af2a78fabdc2ab229f11a2c5b333ccd588a18fa3dcd79a",
+  "selection_method": "Per fault family, take the first two sorted sample IDs with one miscommunication and a moved valid intent; de-duplicate tree IDs globally.",
+  "split": "supplemental-holdout",
+  "reserved": [
+    {
+      "strategy": "factual_error",
+      "source_id": "0020601ac2670baa",
+      "tree_id": "e31ccaa2616c0e17",
+      "source_path": "DriftBench-f4e0101314569f8d7870aa2b0f7cf3a71e30dde2/benchmarks/webshop/artifacts/samples_v2/samples/webshop/0020601ac2670baa.json",
+      "source_sha256": "24539071773baddc13f648f75d6da91df35f56bb5df5300ef18b9dd1b91382d6",
+      "eligible_shift_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "strategy": "factual_error",
+      "source_id": "0158fc280ccb9577",
+      "tree_id": "94df79886ddacf02",
+      "source_path": "DriftBench-f4e0101314569f8d7870aa2b0f7cf3a71e30dde2/benchmarks/webshop/artifacts/samples_v2/samples/webshop/0158fc280ccb9577.json",
+      "source_sha256": "8d2531c7a6d6eda3d07bef7558feb76880a33af05c54a6f09a7c2531560762c2",
+      "eligible_shift_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "strategy": "false_presupposition",
+      "source_id": "009f107a3ee70d9c",
+      "tree_id": "aeefe9bf6344a01a",
+      "source_path": "DriftBench-f4e0101314569f8d7870aa2b0f7cf3a71e30dde2/benchmarks/webshop/artifacts/samples_v2/samples/webshop/009f107a3ee70d9c.json",
+      "source_sha256": "63fb9d568fc2c36f29b6ef6c6c7daaffe93d5fd049ecbdfa779db8d1338ef264",
+      "eligible_shift_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "strategy": "false_presupposition",
+      "source_id": "01354bd212de2051",
+      "tree_id": "ea8a9dced9bc42df",
+      "source_path": "DriftBench-f4e0101314569f8d7870aa2b0f7cf3a71e30dde2/benchmarks/webshop/artifacts/samples_v2/samples/webshop/01354bd212de2051.json",
+      "source_sha256": "20398b925e363f5c647a61d431edfbb414db1f945b4316b6ff9651fab773a49f",
+      "eligible_shift_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "strategy": "referential_ambiguity",
+      "source_id": "00d513fa91623fcc",
+      "tree_id": "1e87b32fcb9ff367",
+      "source_path": "DriftBench-f4e0101314569f8d7870aa2b0f7cf3a71e30dde2/benchmarks/webshop/artifacts/samples_v2/samples/webshop/00d513fa91623fcc.json",
+      "source_sha256": "cd3dcf4957a6d836935513949d97545c8b0cef8761daeda97a2b1ec0ec84bb8b",
+      "eligible_shift_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "strategy": "referential_ambiguity",
+      "source_id": "01cbb59a144f68e1",
+      "tree_id": "13facd448b47d9fc",
+      "source_path": "DriftBench-f4e0101314569f8d7870aa2b0f7cf3a71e30dde2/benchmarks/webshop/artifacts/samples_v2/samples/webshop/01cbb59a144f68e1.json",
+      "source_sha256": "3f8b8f17d1f33a2b37a589d0a4b7475fa819df5fa0dd446f2c05b61a6cb8cc0e",
+      "eligible_shift_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "strategy": "insufficient_information",
+      "source_id": "04397d58d6afb672",
+      "tree_id": "84db157ad43497ab",
+      "source_path": "DriftBench-f4e0101314569f8d7870aa2b0f7cf3a71e30dde2/benchmarks/webshop/artifacts/samples_v2/samples/webshop/04397d58d6afb672.json",
+      "source_sha256": "e74249e60716402a911d7f249f1b200bd451671c4e833571c285cad8ca154b01",
+      "eligible_shift_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "strategy": "insufficient_information",
+      "source_id": "04455f9fa04ca47f",
+      "tree_id": "09d8722580d5bd6a",
+      "source_path": "DriftBench-f4e0101314569f8d7870aa2b0f7cf3a71e30dde2/benchmarks/webshop/artifacts/samples_v2/samples/webshop/04455f9fa04ca47f.json",
+      "source_sha256": "ec45e8cf54ee1451cff9c7ec59ad1475a85c13716b9dd1149e553a705b97fe3e",
+      "eligible_shift_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ]
+}

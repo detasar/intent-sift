@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "intent-sift",
+  "version": "0.1.0",
+  "description": "Resolve consequential uncertainty with policy checkpoints and a non-blocking private local clarification inbox.",
+  "author": {"name": "IntentSift contributors"},
+  "license": "MIT"
+}

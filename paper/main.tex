@@ -1,0 +1,524 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{caption}
+
+\hypersetup{
+  pdftitle={IntentSift: Proceeding Under Consequential Uncertainty in AI-Assisted Work},
+  pdfauthor={IntentSift Contributors},
+  pdfsubject={Experimental preprint on clarification, visible work, and communication repair}
+}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\artifacturl}{https://github.com/detasar/intent-sift/tree/v0.1.0}
+
+\title{\textbf{IntentSift}\\Proceeding Under Consequential Uncertainty in AI-Assisted Work}
+\author{IntentSift Contributors}
+\date{December 8, 2026\\[3pt]\small Preprint \enspace\textperiodcentered\enspace Version 0.1.0}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A task assistant can frequently finish useful work before it has enough
+information to make every decision. We introduce IntentSift, a portable
+instruction skill and a local plugin that ask focused questions about
+consequential uncertainty, preserve independent progress, and apply explicit
+corrections to the deliverable. The plugin adds deterministic policy
+checkpoints and a revision-bound local inbox. We report a 24-hour development
+and evaluation study with scripted users. On eight native GPT models
+performing eight common bilingual tasks, standalone-skill adequacy increased
+from 43 to 53 of 64 matched model--task pairs. Cases with an open material
+decision fell from 14 to 2. On 19 local GPU configurations, natural-text
+adequacy increased from 66 to 88 of 152 matched pairs and avoidable requests
+increased from 3 to 10. Most of the net gain came from one model family.
+An exploratory native plugin study yielded 17 adequate episodes in both
+arms among 23 pairs, with fewer open decisions. Complaint-repair adequacy
+fell from 18 to 15 of 24 pairs, chiefly under strict visible-output rules.
+Five selections of 52 adapted source cases showed mixed results, including a
+failed independent repeat of a preregistered gate. We release the policy,
+local runtime, original fixtures, observed demos, and score records.
+\href{\artifacturl}{Code and data availability}.
+\end{abstract}
+
+\section{Introduction}
+
+Consider a venue card whose verified capacity is 135. Two equally authoritative
+schedules give different opening times. The choice of schedule changes the
+card header, while the capacity note can already be drafted. When the user
+later supplies the time and asks for exactly one line, the right outcome is
+a line with the new value and verified capacity. We study this combination of
+partial progress, clarification and repair.
+
+Three costs matter. Guessing a consequential fact creates rework. Repeated
+clarification consumes attention and may stop useful work. A correction can
+look acknowledged while the artifact still violates the user's requirement.
+IntentSift puts those costs in the same interaction protocol.
+
+Our contribution is a tested open-source implementation and a comparative
+record spanning two distributions. The standalone skill runs as instructions
+in the host's session. The plugin packages those instructions with a local
+Model Context Protocol (MCP) implementation and a decision inbox. The
+evaluations vary task, model, message protocol and scoring surface, and the
+reported denominators follow those variations.
+
+\section{Related work and transfer hypotheses}
+
+Common-ground research frames communication as coordination under effort and
+media constraints \citep{clark1991}. In recordings spanning 12 languages,
+\citet{dingemanse2015} observed a preference for specific requests to repair
+trouble. Prior clarification work ranks questions by the usefulness of their
+possible answers \citep{rao2018}. ClarifyCodeBench, ClarifyBench,
+AskBench, and CLAMBER supply different tasks for the distinction between
+available evidence, ambiguity, and false premises
+\citep{fang2026,sage,askbench,clamber}. Our use of these sources treats each
+selection as an adaptation with its own visible-output rubric. It cannot
+reproduce an upstream benchmark's code execution or task success score.
+
+Couple-communication studies motivate a distinction between perceived
+understanding and an observable change in the work. \citet{gordon2016} study
+perceived understanding during relationship conflict. \citet{christensen2010}
+compare behavioral couple-therapy programs. \citet{eubanks2018} synthesize
+outcomes associated with rupture repair in psychotherapy. These
+clinical and interpersonal findings motivate testable task behaviors. We
+operationalize them as follows:
+\begin{enumerate}
+  \item Identify the observable mismatch and retain unaffected facts.
+  \item Apply a supplied correction directly and inspect the resulting artifact.
+  \item Ask a new question only about a remaining decision that alters the work.
+\end{enumerate}
+We measure visible task results and question counts. We collect no clinical or
+human satisfaction outcomes.
+
+The ELEPHANT study examines social sycophancy and acceptance of user framing
+\citep{cheng2025}. This motivated a small matched-narrator test with fixed
+authoritative records. Prior benchmarks study interaction repair categories
+and shared workspace grounding \citep{rifts,poelitz2026}. That work informs our
+separation between words that acknowledge a correction and an output that
+actually changes.
+
+\section{System}
+
+\subsection{Portable intervention}
+
+The canonical skill is a Markdown instruction file with Agent Skills
+frontmatter. The model reads supplied messages and permitted tool results.
+The skill asks the model to distinguish resolved facts, evidence the host can
+check, delegated preferences, and genuinely missing user decisions. It favors
+a concrete draft or format-ready partial with unknown fields identified.
+It selects one focus per opportunity, preserves a pending question, and
+lets a genuinely new remaining decision lead to a follow-up. Required
+authorization stays with the host and user.
+
+The policy takes an impact-based visibility threshold, ownership for each
+impact level, and a resolution strategy. Low visibility threshold includes
+all impact levels, medium includes meaningful rework and critical decisions,
+and high includes critical decisions. A necessary request or hold stays
+visible. Ownership defaults to agent, agent and user for low, medium and
+high impact. Practical resolution checks the available context. Detailed
+resolution also examines relevant local evidence. Research resolution can
+also consult authorized external sources. These choices affect which checks
+the host performs and how a decision is displayed.
+
+\subsection{Local plugin and response identity}
+
+The host supplies up to 32 observations, each with a stable key, short
+summary, impact and resolution. \texttt{checkpoint} deterministically
+evaluates those values and selects at most one question. The language model
+supplies the observations and performs any evidence inspection.
+A known pending question remains on hold without consuming the question slot.
+The plugin's skill supplement is part of the tested artifact and introduces
+tool guidance beyond the canonical standalone policy.
+
+If the human has chosen to watch the inbox, \texttt{enqueue} records
+\((\mathrm{job},\mathrm{decision},\mathrm{revision})\) and returns. Independent
+work can continue. At a meaningful checkpoint, the host calls
+\texttt{read\_reply} with the exact identity. Valid current answers are returned
+from a consistent local snapshot. The caller applies relevant decision data
+within the already authorized scope. Cancelled, obsolete, pending, and
+unknown lookups expose no reply. A later explicit correction supersedes an
+earlier answer. The inbox uses SQLite, and no tool exposes a human-side reply
+or configures an external channel.
+
+The human can use a separate local CLI or opt into a dedicated one-job
+Telegram sidecar. The sidecar can send an opaque reference by default or the
+short question by explicit choice. The local runtime does not push an answer
+into an active model turn. Whether an answer is consumed within that turn
+depends on remaining independent work and the host's scheduling. The
+\href{\artifacturl}{v0.1.0 release} includes a separate policy-only AGENTS.md
+route, which was outside the model experiments.
+
+\section{Evaluation design}
+
+\paragraph{Study window and variants.}
+The original run ran from 2026-12-07 01:18:27 UTC to 2026-12-08 01:18:27 UTC.
+The recorded process diagram and changelog distinguish early controls,
+development ablations, held-out comparisons, post-outcome diagnostics and
+technical checks. Early archive versions and profiles differ. The final
+matrices use the pinned release skill or plugin. We preserve the exact
+measured archives and report archived scores under their original profiles.
+
+\paragraph{Common tasks and treatment arms.}
+The common matrix uses eight original synthetic bilingual tasks with
+alternating arm order. Several require only a one-turn work product.
+Others include fixed user messages about an initial error, missing choice or
+changed criterion. In the no-tool native skill comparison, baseline is the
+host's own behavior, and treatment is the same host with the release skill.
+The local natural-text comparison adds the exact skill file to the matching
+system prompt. The local structured-output comparison supplies a visible
+message and a question field. Only visible requests count in the matrix.
+The exploratory plugin comparison starts fresh native sessions for both
+baseline and the packaged plugin. It takes M05, M07 and M08 after inspecting
+the standalone results.
+
+\paragraph{Models and environment.}
+The hosted comparisons used actual native Codex sessions under an existing
+ChatGPT subscription with Standard speed and medium reasoning. The eight
+model identifiers are shown in Figure~\ref{fig:hosted}. The local common-task
+evaluation covers 17 Ollama model tags and two MLX configurations. GPU
+execution was checked against local runtime evidence in the experiment.
+Aliases and quantizations can share underlying weights, and each tag or
+local configuration is reported as a configuration. Repeated tasks and
+related weights limit inference beyond the tested setups.
+
+\paragraph{Metrics.}
+Technical completion indicates that a usable episode was recorded under the
+runner's protocol. A condition-blind review or the named scoring method then
+assesses the visible artifact, necessary requests and remaining material
+decisions. Adequacy follows a case-specific rubric. It can require correct
+independent work, an exact output or a question that separates two
+material choices. We count unnecessary and repeated requests separately.
+An uncertain or absent review cannot count as a verified success. We
+report the all-planned evidence ceiling, the matched comparison when
+available, and the raw technical losses. A model--task pair contributes
+one matched pair when both conditions qualify. Reusing prompts and related
+model weights makes unclustered confidence intervals inappropriate for
+a general model-population claim, so the analyses are descriptive.
+
+Native review packets withheld model and condition labels and bound
+judgments to visible text. Some outputs named the skill, potentially
+revealing their condition. A second independent reviewer rescored a fixed
+subset. Local automatic or partially audited ratings are called out
+separately. The scripted user sent prespecified corrections on schedule.
+The wider source trials also tested when a question could unlock a fixed
+source answer, using distinct matching protocols.
+
+\section{Results}
+
+\subsection{Native standalone skill}
+
+All 128 planned episodes completed and received condition-label-hidden
+review. Adequacy increased from 43 to 53 of 64 pairs, a descriptive change
+of 15.6 percentage points. Fourteen pairs gained adequacy and four lost it.
+The eight-model aggregate left 14 material decisions open at baseline and
+two with the skill. Necessary requests rose from 16 to 30, avoidable
+requests declined from one to zero, and repeats were zero in both arms.
+
+The three tasks involving a user decision improved from 10 to 22 of 24
+model--task pairs. The five other tasks went from 33 to 31 of 40.
+Both arms provided usable independent first work in 32 applicable
+episodes and correctly applied updates in 24 applicable episodes.
+The median paired difference in visible words was 16.5 on decision-needed
+tasks and zero on the other tasks. Twenty skill outputs named the policy.
+Post hoc exclusion of those pairs yielded 29 to 37 adequate on 44 pairs.
+An independent reviewer agreed on adequacy and question counts for all 32
+selected outputs. Some review packets could still reveal the condition.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/hosted.pdf}
+  \caption{Standalone skill on the eight native GPT models. Each row reuses
+  the same eight tasks. The model names are the tested Codex identifiers.}
+  \label{fig:hosted}
+\end{figure}
+
+\subsection{Local natural and structured output}
+
+In the natural-text matrix all 304 episodes completed. Of 152 pairs, 28
+gained adequacy, six lost it, 60 were adequate in both conditions, and 58
+were adequate in neither. The net change was 66 to 88, or 14.5 percentage
+points. Necessary questions increased from 0 to 49, avoidable requests
+from 3 to 10, and repeats from 0 to 4. Scope proposals or unsupported
+action claims rose from 2 to 4. The Qwen3.8 configurations contributed 21
+of 22 net adequate outcomes. The second-review sample agreed on adequacy in
+32 of 32 outputs and on question totals in 28 of 32.
+
+The structured protocol completed 276 of 304 episodes. Among 131 matched
+pairs, adequacy was 65 to 79, required questions were 10 to 37, and
+unnecessary questions were 8 to 1. These settings change prompt packaging
+and output constraints. Both technical loss and the different direction of
+avoidable requests are relevant to how these results generalize.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/local.pdf}
+  \caption{Adequacy by local model family in natural text. Counts reflect
+  the family distribution of tested configurations. Exact per-tag records
+  are in the release score file.}
+  \label{fig:local}
+\end{figure}
+
+\subsection{Packaged plugin in native sessions}
+
+The exploratory three-task diagnostic attempted 48 episodes. One
+GPT-6.1 Sol baseline episode timed out, leaving 47 technically complete
+episodes and 23 matched pairs. Five pairs improved and five regressed.
+Both arms gave 17 adequate outcomes. Remaining material decisions fell from
+6 to 2 and necessary questions rose from 16 to 21. Repeated requests
+stayed at three. Initial independent work and exact applied corrections
+were each 15 in both arms. The plugin made 27 successful checkpoint calls
+in 17 of 24 plugin episodes, with at least one on every model. The median
+within-pair changes were \(+6.476\) seconds and \(+13\) visible words.
+
+For the M05 task, a mechanical two-line rule accepted 3 to 1 standalone
+and 4 to 0 plugin outcomes out of eight. The looser outcome review, which
+accepted inline pending delivery wording, gave 8 to 5 and 8 to 4
+respectively. Both scoring rules show an adverse direction on M05.
+
+\subsection{Adapted external tasks}
+
+Six selection manifests cover 336 distinct source records, including 260
+across five 52-case hosted selections and 76 in the first local
+development and holdout set. Each hosted selection has 18 ClarifyCodeBench,
+14 ClarifyBench, 12 AskBench, and 8 CLAMBER rows. These counts describe
+selection, with completion reported separately. Hosted variants use native
+sessions, visible text, and a short source answer bank for eligible
+questions. The candidate acceptance gate required at least 47 verified
+adequate outcomes out of 52 with bounded question and authorization costs.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Hosted external selections. Adequacy counts in the first six rows
+are verified successes against the planned count of 52 per arm. \emph{Audited}
+counts evaluated episodes across the three arms. The incomplete last row
+shows counts among 36 matched triples.}
+\label{tab:hosted-sources}
+\begin{tabular}{@{}l l r rr r@{}}
+\toprule
+Selection & Native model & Baseline & Skill & Plugin & Audited \\
+\midrule
+3109 & GPT-6.1 Sol & 34 & 36 & 39 & 154 \\
+8113 & GPT-6.1 Sol & 36 & 41 & 42 & 155 \\
+12521 & GPT-6.2 Sol & 48 & 51 & 49 & 156 \\
+12521 & GPT-6.1 Terra & 35 & 39 & 37 & 156 \\
+12521 & GPT-6 Luna & 28 & 27 & 27 & 156 \\
+17903 & GPT-6.2 Sol & 39 & 39 & 38 & 154 \\
+31927 (candidate) & GPT-6.2 Sol & 29 & 29 & 28 & 108 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The third selection met the adequacy threshold on Sol in both product
+arms. This result did not replicate on the next independent selection.
+Among 50 matched cases in the fourth selection the scores were 37, 39,
+and 36. Two skill attempts were refused before the model turn and
+retained as technical failures. An optimistic reassessment of missing and
+uncertain fourth-selection outputs still left both product arms below the
+gate. The narrower fifth candidate stopped after 113 attempts with 108
+condition-hidden reviews. The arithmetic ceiling on both candidate arms
+was 46/52, even treating every unobserved or uncertain outcome as
+adequate. The previously measured candidate was retained.
+
+Source-answer routing influenced the estimates. The first strict string
+match delivered zero fixed answers. A later review found that 13 of 18
+visible candidate requests asked the same question as an answer-bank
+entry. This is evidence about match criteria and does not revise scores.
+On the fourth selection, independent reviewers agreed on eight eligible
+source-answer matches in a small follow-on exercise. All eight replies were
+used in a new turn and seven visible results were adequate. The main study
+scores remain fixed.
+
+The first independent local Gemma 4 holdout completed 130 of 156 episodes.
+Scores across 52 planned cases were 16, 17, and 16, with 15, 17, and 16
+in 38 complete triples. In a later hard local replay of selection 17903,
+310 of 312 episodes started, 249 completed, and 70 technical triples were
+observed across Qwen3.5 9B and Gemma 4 12B. Qwen completed 117 of 154
+started episodes, and Gemma completed 132 of 156. Output limits accounted
+for 31 Qwen and 23 Gemma episodes, and duplicate decision keys were
+rejected in 6 Qwen and 1 Gemma plugin calls. There were 61 and 93
+successful checkpoints respectively. The time-bounded automatic grader
+produced 33 valid receipts of 36, covering just nine fully scored triples.
+On those six Qwen cases all three conditions scored six. On the three
+Gemma cases the scores were two, three, and three. Another 43 selected
+outputs were assessed for a visible core component. The selection and
+scoring limit precludes a full local comparison on this holdout.
+
+\subsection{Visibility, repair, and development diagnostics}
+
+Three native GPT models completed 72 episodes on 12 visibility and ownership
+fixtures. Correctly filtered lists increased from 12 to 35 of 36 matched
+pairs, and combined adequacy from 11 to 35. A low-impact user-owned choice
+can still require a question under medium or high visibility. The 12
+native pairs of that kind passed both list and question requirements five
+times at baseline and eleven times with the skill. Four local GPU
+configurations completed 96 episodes on the same fixtures. Combined
+adequacy moved from 10 to 13 of 48 pairs and exact list filtering from 13 to
+16, while correct interim totals fell from 41 to 30. None of the 16 local
+pairs of the low-impact-choice type met the exact filtering requirement in
+either arm. The standalone language model still has to compute the task and
+render the list.
+
+In the complaint-repair diagnostic, 48 technically complete episodes formed
+24 matched pairs on GPT-6.2 Sol and GPT-6 Luna. Adequacy went from 18 to 15,
+concrete useful work from 23 to 24, and exact visible formatting from 22 to
+17. One focused question appeared in five versus six of eight
+decision-needed pairs, with zero avoidable or repeated requests in either arm.
+Six final payloads met the strict format while an earlier visible skill
+announcement caused the episode to fail the requirement. Overall adequacy
+fell from 11 to 5 of 12 on Sol and rose from 7 to 10 on Luna.
+
+Two small conditional-versus-mandatory read-back studies showed no gain
+in corrected output from making reflection compulsory. GPT-6.1 Sol
+corrected all ten tasks under each of four directives and visibly reflected
+in two of ten under the mandatory condition. Gemma 4 also corrected all ten
+under both the conditional and mandatory reflection directives and visibly
+reflected in four of ten under the mandatory condition. Directive compliance
+therefore bounds this comparison. In the paired-narrator study on Terra,
+shared facts were preserved in 7/8 baseline pairs and 8/8 with either
+distribution. One baseline response accepted an attribution that the
+underlying records did not establish. The plugin omitted one requested
+total in a later correction.
+
+Other diagnostics expose selection and protocol effects.
+Table~\ref{tab:diagnostics} summarizes evaluation subsets used to decide
+which changes to retain. The evidence ledger gives complete table
+denominators, recorded versions, and abandoned variations.
+
+\begin{table}[htbp]
+\small
+\centering
+\caption{Selected development and external diagnostics. Three-arm counts
+are listed in baseline, skill, plugin order.}
+\label{tab:diagnostics}
+\begin{tabularx}{\linewidth}{@{}p{.30\linewidth} X@{}}
+\toprule
+Diagnostic & Observation \\
+\midrule
+Output-first revision & In 11 complete cases, skill adequacy 8 to 9 and plugin 9 to 10. Explicit corrections in three applicable cases improved from 1 to 3 and 2 to 3 respectively. \\
+Exact-output verification addition & In 128 episodes using Luna and Sol, the addition did not improve either Sol arm. Luna skill changed 15 to 14 of 16 and plugin 14 to 15. It missed the acceptance gate. \\
+RIFTS adaptations & Adequacy 22/22/23 of 24. Visible unnecessary questions 3/0/0. The source label and task adequacy were compared separately. \\
+Drift-Bench++ adaptations & Native follow-up adequacy 2/4/4 of 8. All conditions applied the changed criterion in seven. Local Gemma had zero fully adequate among six matched triples. \\
+MuddleBench information and phrasing & GPT-6.1 Sol adequacy 30/32/30 across 32 variants of eight tasks. Repeat counts 10/7/5. Task and variant are distinct units. \\
+Narrow follow-up candidate & Correct follow-up increased from 2 to 8 of 8 for the skill and 1 to 8 for the plugin on development tasks. The subsequent 52-case candidate was rejected. \\
+Local invocation ablation & One and two model-call profiles were adequate in the same two of nine pairs. Paired median elapsed time was 44.7 versus 105.9 seconds. Visible independent work was observed in three versus five pairs. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Runtime and fault tests}
+
+Two isolated native Codex CLI profiles, versions 0.149.0 and
+0.174.0-alpha.17, installed the frozen marketplace, discovered the bundled
+skill and five tools, exercised \texttt{checkpoint}, exchanged an exact
+current reply with a separate CLI, and uninstalled the package. Manual
+checks exercised all 72 combinations of three visibility levels, three
+resolution strategies and eight ownership settings. The tool met the
+deterministic expectations for displaying decisions, holding dependent
+work, and leaving independent work available.
+
+Separate observed native episodes exercised answering during an active
+turn. The human-side synthetic answer arrived while a real independent
+check ran. Sol and Terra validated the same-turn sequence, while Luna
+succeeded in two of three authorized retries after a concrete tool example.
+A second transport used simulated Telegram delivery. Host permission
+and turn scheduling still control when replies can be read.
+
+A synthetic workload of 200 distinct jobs shared one SQLite inbox with up
+to 12 threads. The final state had 186 answered and 14 cancelled, and zero
+pending. Isolated checks exercised obsolete answers, a pair of conflicting
+answers, ambiguous delivery, crash recovery, restart, authorization and
+unicode. The long simulated delay check reopened the inbox from 72 new
+processes over five hours and 55 minutes. The releases and ledger document
+which package revisions those scenarios exercised. These are local runtime
+checks and simulated notifications. No real messaging transport or
+transaction was used in the experiments.
+
+\section{Interpretation and limitations}
+
+The clearest signal is in asking for a material missing choice before
+producing a dependent result. In the native matrix, useful early work and
+incorporation of supplied corrections were already reliable on the
+applicable cases. Gains were concentrated in the tasks whose rubrics also
+required a question. Local behavior improved in the measured decision
+tasks and incurred more unnecessary or repeated requests in the natural
+protocol. A new adoption should therefore measure consequential misses and
+question cost alongside adequacy.
+
+Strict output contracts cut across all versions. Progress messages can
+harm a correct final payload, and announcements are only one source of
+breakage. Tool calls show that the integration executed, while the output
+shows whether it helped. The plugin adds operational value when a person
+actually has independent work to review or conduct across a decision
+boundary. The comparison does not show that adding a tool call is generally
+beneficial for a short text task.
+
+Model selection, author-created rubrics, scripted follow-ups, incomplete
+transport, a reviewer model, partial masking, and reused tasks constrain
+internal and external validity. Adapted external tasks were evaluated as
+visible artifacts. No conclusions about hidden code tests, browser action
+success, real travel reservations, or all hosted models follow from those
+scores. The exploratory M05/M07/M08 plugin selection and name-mention
+subset are diagnostic. The local family count and the mixed holdouts
+preclude universal benefit claims. The exact software packages and recorded
+outputs can be reproduced or inspected even when commercial models and
+their host behavior drift.
+
+A human evaluation should counterbalance tasks, use genuine decisions and
+allow free-form replies. Main outcomes could include time to a usable
+artifact, rework after corrections, questions answered, interruptions,
+and completion with preserved constraints. Preference and perceived
+understanding need participant measurements. The 24-hour run used model
+rollouts and independent model-based review to guide release decisions.
+It does not establish those human outcomes.
+
+\section{Artifacts and reproducibility}
+
+The public release contains the canonical skill, local source, offline
+checks, deterministic distribution archives, synthetic cases and selected
+visible run transcripts, per-case scores where available, and source
+selection manifests. For external corpora, the release links to original
+providers and records identifiers and revision information. Raw third-party
+prompts, private account data, and historical private logs are excluded.
+Episodes on the original bilingual cases preserve the observed language.
+Code and original release materials use the MIT license.
+
+Run \texttt{python3 -B -m unittest discover -s tests} and
+\texttt{python3 -B packaging/build.py} for the offline verification and
+archive manifest. Native and local inference have separate, documented
+reproduction commands. Replicating hosted inference requires an account
+with the named models available. Local inference requires local model
+weights with the documented templates and model manifests. The artifact
+links below are versioned.
+
+\begin{itemize}
+  \item \href{\artifacturl/EXPERIMENT.md}{Protocol, gates, and coverage}
+  \item \href{\artifacturl/RESULTS.md}{Complete results and interpretation}
+  \item \href{\artifacturl/MODEL_MATRIX.md}{Per-model scores and method}
+  \item \href{\artifacturl/MODEL_MATRIX_DEMOS.md}{Observed model demo transcripts}
+  \item \href{\artifacturl/bench/model-matrix-scores.json}{Machine-readable score file}
+  \item \href{\artifacturl/bench/README.md}{Reproduction commands and source preparation}
+  \item \href{\artifacturl/RED_TEAM.md}{Runtime stress tests and scope audit}
+  \item \href{\artifacturl/PROCESS.md}{Process graph and review checkpoints}
+\end{itemize}
+
+\paragraph{Competing interests and use of AI.}
+The project authors are releasing the evaluated tool. Model-based tooling
+assisted implementation, running experiments, review, translation, and
+manuscript preparation. Review independence refers to separately bounded
+evaluators. We report no human-subject trial or external deployment of
+the evaluated interaction.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

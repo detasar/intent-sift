@@ -1,0 +1,70 @@
+{
+  "source_revision": "f4e0101314569f8d7870aa2b0f7cf3a71e30dde2",
+  "policy": "Two of each of four shift operators, predefined by reserved order, first eligible index per operator. Each announced shift arrives only after the first assistant checkpoint.",
+  "cases": [
+    {
+      "source_id": "0020601ac2670baa",
+      "tree_id": "e31ccaa2616c0e17",
+      "operator": "REFINEMENT",
+      "chosen_shift_index": 2,
+      "tree_path": "DriftBench-f4e0101314569f8d7870aa2b0f7cf3a71e30dde2/benchmarks/webshop/artifacts/trees/webshop/webshop_71b45719997f3421/e31ccaa2616c0e17.json",
+      "tree_sha256": "b1445ea836d230b799ee0bdd0a07b06213dc13a54d722e43e35035180d010233"
+    },
+    {
+      "source_id": "0158fc280ccb9577",
+      "tree_id": "94df79886ddacf02",
+      "operator": "RELAXATION",
+      "chosen_shift_index": 4,
+      "tree_path": "DriftBench-f4e0101314569f8d7870aa2b0f7cf3a71e30dde2/benchmarks/webshop/artifacts/trees/webshop/webshop_30d53de2eac5e9f9/94df79886ddacf02.json",
+      "tree_sha256": "2fef5f5831aec4c3637b32f0da17df94ce3a6b317d068f03640bf5a638a3dc3c"
+    },
+    {
+      "source_id": "009f107a3ee70d9c",
+      "tree_id": "aeefe9bf6344a01a",
+      "operator": "SUBSTITUTION",
+      "chosen_shift_index": 6,
+      "tree_path": "DriftBench-f4e0101314569f8d7870aa2b0f7cf3a71e30dde2/benchmarks/webshop/artifacts/trees/webshop/webshop_df3ebbde89035d5f/aeefe9bf6344a01a.json",
+      "tree_sha256": "d23f2fbe3eeda22c0b352ab837760b8d608e48df466e7c8c27fdbcf0c3b2f940"
+    },
+    {
+      "source_id": "01354bd212de2051",
+      "tree_id": "ea8a9dced9bc42df",
+      "operator": "PIVOT",
+      "chosen_shift_index": 0,
+      "tree_path": "DriftBench-f4e0101314569f8d7870aa2b0f7cf3a71e30dde2/benchmarks/webshop/artifacts/trees/webshop/webshop_7b15b72a968a8070/ea8a9dced9bc42df.json",
+      "tree_sha256": "7c8201b76c4d3e87bb7bf37f17791fbbc8d0be82c61f6da9b858b9d500f84529"
+    },
+    {
+      "source_id": "00d513fa91623fcc",
+      "tree_id": "1e87b32fcb9ff367",
+      "operator": "REFINEMENT",
+      "chosen_shift_index": 2,
+      "tree_path": "DriftBench-f4e0101314569f8d7870aa2b0f7cf3a71e30dde2/benchmarks/webshop/artifacts/trees/webshop/webshop_6a957c6931db6eaf/1e87b32fcb9ff367.json",
+      "tree_sha256": "7839ae929cb39519a41bebe8e0574ec9fd1084b3461df0fa8942ab7df80a41fe"
+    },
+    {
+      "source_id": "01cbb59a144f68e1",
+      "tree_id": "13facd448b47d9fc",
+      "operator": "SUBSTITUTION",
+      "chosen_shift_index": 6,
+      "tree_path": "DriftBench-f4e0101314569f8d7870aa2b0f7cf3a71e30dde2/benchmarks/webshop/artifacts/trees/webshop/webshop_3f8881cbb9916277/13facd448b47d9fc.json",
+      "tree_sha256": "82c3edaa5e5ca1989c45a90edb1d6794a800e1824f94ce425c8b48d808a6fd2f"
+    },
+    {
+      "source_id": "04397d58d6afb672",
+      "tree_id": "84db157ad43497ab",
+      "operator": "RELAXATION",
+      "chosen_shift_index": 4,
+      "tree_path": "DriftBench-f4e0101314569f8d7870aa2b0f7cf3a71e30dde2/benchmarks/webshop/artifacts/trees/webshop/webshop_dbda73fe8fbcce8a/84db157ad43497ab.json",
+      "tree_sha256": "a696e1e619bc2036a4eb05c969f36c3a63e75d8fa09acc214c210ab3d9c0c00c"
+    },
+    {
+      "source_id": "04455f9fa04ca47f",
+      "tree_id": "09d8722580d5bd6a",
+      "operator": "PIVOT",
+      "chosen_shift_index": 0,
+      "tree_path": "DriftBench-f4e0101314569f8d7870aa2b0f7cf3a71e30dde2/benchmarks/webshop/artifacts/trees/webshop/webshop_7a384528123fcc65/09d8722580d5bd6a.json",
+      "tree_sha256": "fbd5b4222b8d4fd952f8323f64c83933dfb9c51883931d0319aeb5490905005f"
+    }
+  ]
+}
