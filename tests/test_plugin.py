@@ -218,9 +218,14 @@ class ProtocolTests(unittest.TestCase):
         for raw, code in ((b'not-json\n', -32700), (b'\xff\n', -32700),
                           (b'[]\n', -32600), (b'{"jsonrpc":"2.0","id":true,"method":"ping"}\n', -32600),
                           (b'{"a":1,"a":2}\n', -32700),
-                          (b'{"x":NaN}\n', -32700), (b'x' * 65537 + b'\n', -32700),
-                          ((b'[' * 2000) + b'0' + (b']' * 2000) + b'\n', -32700)):
+                          (b'{"x":NaN}\n', -32700), (b'x' * 65537 + b'\n', -32700)):
             self.assertEqual(p.raw(raw)["error"]["code"], code)
+        # CPython may reject this valid JSON at its recursion limit or as a
+        # top-level array that is not a JSON-RPC request envelope.
+        response = p.raw((b'[' * 2000) + b'0' + (b']' * 2000) + b'\n')
+        self.assertIn(response["error"]["code"], (-32700, -32600))
+        self.assertIsNone(response["id"])
+        self.assertNotIn("result", response)
         self.assertEqual(p.request("tools/list")["error"]["code"], -32000)
         self.assertEqual(p.start("future-version")["protocolVersion"], "2025-11-25")
         tools = p.request("tools/list")["result"]["tools"]

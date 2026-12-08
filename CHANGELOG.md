@@ -91,3 +91,4 @@
 
 - Added the English repository guide, installation instructions, examples, full results, article, and [preprint](paper/README.md). The original bilingual evidence is retained.
 - Added a separate [AGENTS.md integration](integrations/agents-md/README.md) and offline CI. The three measured archives reproduce their original SHA-256 digests. The release packaging candidate passed 156 offline tests and an independent OpenAI review.
+- Corrected the repository's MCP frame test after the first Ubuntu CI run. Python 3.10 and 3.11 reject the nested array during JSON parsing on the tested runners. Python 3.12 through 3.14 can parse it and then reject the invalid request envelope. The test now checks rejection and subsequent server health across both paths. Release downloads remain bound to their recorded checksums.
