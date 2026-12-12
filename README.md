@@ -1,5 +1,22 @@
 # IntentSift
 
+> [!WARNING]
+> **Deprecated research prototype. We do not recommend using IntentSift.**
+> Development has moved to **[Unsaid](https://github.com/detasar/unsaid)**.
+> Use [Unsaid’s installation guide](https://github.com/detasar/unsaid#readme) for the actively maintained skill and plugin.
+
+## Why development moved
+
+IntentSift v0.1.0 relies on the host model to notice a missing decision and invoke a checkpoint. The public packages have no automatic per-request detector or separate saved preferences for intake, execution and delivery. A missed decision can therefore reach the final answer. In the [52-case GPT-6.1 Sol study](RESULTS.md#main-chatgpt-measurement), the plugin produced 39 verified adequate outcomes against a target of 47.
+
+Unsaid adds request hooks and a separate detection layer. If you are migrating, disable the old IntentSift instructions and plugin before enabling Unsaid so the two policies do not ask overlapping questions. Review any pending decisions in your original inbox. There is no automatic transfer of answers or settings.
+
+The original code, packages, experiments and paper remain available for reproducibility. The instructions below describe the historical v0.1.0 prototype.
+
+---
+
+## Original prototype
+
 **Keep work moving when one decision needs an answer.**
 
 IntentSift is an open-source skill for AI assistants and a local Codex plugin.
@@ -15,14 +32,14 @@ correct a requirement, the assistant applies the correction to the deliverable.
 >
 > **You:** 19:10. Return only the time and capacity separated by a pipe.
 >
-> **Assistant:** `19:10|135»
+> **Assistant:** `19:10|135`
 
-[Download v0.1.0](https://github.com/detasar/intent-sift/releases/tag/v0.1.0) ·
+[Archived v0.1.0](https://github.com/detasar/intent-sift/releases/tag/v0.1.0) ·
 [Installation](docs/INSTALL.md) · [Examples](docs/EXAMPLES.md) ·
 [Experiment results](RESULTS.md) · [Article](docs/ARTICLE.md) ·
 [Preprint](paper/README.md)
 
-## Install
+## Install for historical reproduction
 
 | Your setup | Start here |
 | --- | --- |
